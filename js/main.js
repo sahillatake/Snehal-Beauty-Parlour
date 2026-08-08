@@ -131,7 +131,7 @@
 
   /* Booking Form - submit via WhatsApp */
   const bookingForm = document.getElementById('bookingForm');
-  const WHATSAPP_NUMBER = '919876543210';
+  const WHATSAPP_NUMBER = '919665677066';
 
   if (bookingForm) {
     const dateInput = document.getElementById('bookingDate');

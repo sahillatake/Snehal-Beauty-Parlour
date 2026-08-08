@@ -9,6 +9,68 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ===== Hero background-image style (text over full-bleed photo, like reference) ===== */
+    .hero{
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      isolation: isolate;
+    }
+    .hero__bg{
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero__bg-slide{
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease-in-out;
+    }
+    .hero__bg-slide.is-active{
+      opacity: 1;
+    }
+    .hero__overlay{
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(100deg, rgba(15,15,15,0.82) 0%, rgba(15,15,15,0.6) 42%, rgba(15,15,15,0.25) 75%, rgba(15,15,15,0.15) 100%);
+    }
+    .hero__grid{
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+    }
+    .hero .hero__content{
+      max-width: 640px;
+    }
+    .hero__title{
+      color: #fff;
+    }
+    .hero__desc{
+      color: rgba(255,255,255,0.88);
+    }
+    .hero__course-title{
+      color: #fff;
+    }
+    .hero__course-list li{
+      color: rgba(255,255,255,0.85);
+    }
+    /* the old side-by-side image carousel is no longer shown as a column; images now live in .hero__bg */
+    .hero__carousel{
+      display: none;
+    }
+    @media (max-width: 768px){
+      .hero{ min-height: 100vh; padding: 100px 0 60px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -46,6 +108,16 @@
 
     <!-- Hero -->
     <section class="hero" id="home">
+      <!-- Background photo layer (cycles through the bridal images, like the BizOne reference) -->
+      <div class="hero__bg" id="heroBg" aria-hidden="true">
+        <div class="hero__bg-slide is-active" style="background-image:url('https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=1600&h=1000&fit=crop&crop=face');"></div>
+        <div class="hero__bg-slide" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&h=1000&fit=crop');"></div>
+        <div class="hero__bg-slide" style="background-image:url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1600&h=1000&fit=crop');"></div>
+        <div class="hero__bg-slide" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1600&h=1000&fit=crop');"></div>
+        <div class="hero__bg-slide" style="background-image:url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&h=1000&fit=crop');"></div>
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
       <div class="container hero__grid">
         <div class="hero__content">
           <h1 class="hero__title">We make you special, on your special occasion.</h1>
@@ -76,26 +148,6 @@
               </ul>
             </div>
           </div>
-        </div>
-        <div class="hero__carousel" aria-label="Bridal makeup showcase">
-          <div class="hero__carousel-track" id="heroCarousel">
-            <div class="hero__slide active">
-              <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=600&h=800&fit=crop&crop=face" alt="Beautiful bride in traditional Indian bridal makeup">
-            </div>
-            <div class="hero__slide">
-              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=800&fit=crop" alt="Elegant bridal look with traditional jewelry">
-            </div>
-            <div class="hero__slide">
-              <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop" alt="Stunning Maharashtrian bridal makeup">
-            </div>
-            <div class="hero__slide">
-              <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&h=800&fit=crop" alt="Gujarati bridal beauty look">
-            </div>
-            <div class="hero__slide">
-              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=800&fit=crop" alt="Contemporary bridal makeup style">
-            </div>
-          </div>
-          <div class="hero__carousel-dots" id="heroDots" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -225,7 +277,7 @@
     </section>
 
     <!-- Booking -->
-    <section class="booking section" id="booking">
+    <!-- <section class="booking section" id="booking">
       <div class="container">
         <div class="section__header">
           <h2 class="section__title">Book Your Appointment</h2>
@@ -343,7 +395,7 @@
           </aside>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <!-- Portfolio -->
     <section class="portfolio section" id="gallery">
@@ -433,6 +485,126 @@
       </div>
     </section>
 
+       <section class="booking section" id="booking">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Book Your Appointment</h2>
+          <p class="section__subtitle">
+            Reserve your slot for bridal makeup, hair styling, or academy consultation. Fill in the details below and we'll confirm via WhatsApp.
+          </p>
+        </div>
+
+        <div class="booking__wrapper">
+          <form class="booking__form" id="bookingForm" novalidate>
+            <div class="booking__row">
+              <div class="form-group">
+                <label for="bookingName">Full Name <span class="required">*</span></label>
+                <input type="text" id="bookingName" name="name" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingPhone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="bookingPhone" name="phone" placeholder="+91 9665677066" required pattern="[0-9+\s-]{10,15}">
+              </div>
+            </div>
+
+            <!-- <div class="booking__row">
+              <div class="form-group">
+                <label for="bookingEmail">Email</label>
+                <input type="email" id="bookingEmail" name="email" placeholder="snehalnarvadkar@gmail.com">
+              </div>
+              <div class="form-group">
+                <label for="bookingCentre">Select Centre <span class="required">*</span></label>
+                <select id="bookingCentre" name="centre" required>
+                  <option value="">Choose a location</option>
+                  <option value="Bhadravati">Bhadravati</option>
+                  <option value="Ballari">Ballari</option>
+                  <option value="Hubli">Hubli</option>
+                </select>
+              </div>
+            </div> -->
+
+            <div class="booking__row">
+              <div class="form-group">
+                <label for="bookingService">Select Service <span class="required">*</span></label>
+                <select id="bookingService" name="service" required>
+                  <option value="">Choose a service</option>
+                  <option value="Bridal Makeup">Bridal Makeup — ₹5000</option>
+                  <option value="Engagement Makeup">Engagement Makeup — ₹3000</option>
+                  <option value="Party Makeup">Party Makeup — ₹1500</option>
+                  <option value="HD Makeup">HD Makeup — ₹2500</option>
+                  <option value="Airbrush Makeup">Airbrush Makeup — ₹3500</option>
+                  <option value="Pre-Bridal Package">Pre-Bridal Package — ₹8000</option>
+                  <option value="Hair Spa">Hair Spa — ₹1500</option>
+                  <option value="Bridal Hair Do">Bridal Hair Do — ₹2500</option>
+                  <option value="Facial & Skin Care">Facial & Skin Care — ₹1200</option>
+                  <option value="Academy Consultation">Academy Consultation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bookingDate">Preferred Date <span class="required">*</span></label>
+                <input type="date" id="bookingDate" name="date" required>
+              </div>
+            </div>
+
+            <div class="booking__row">
+              <div class="form-group">
+                <label for="bookingTime">Preferred Time <span class="required">*</span></label>
+                <select id="bookingTime" name="time" required>
+                  <option value="">Select time slot</option>
+                  <option value="9:00 AM">9:00 AM</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="2:00 PM">2:00 PM</option>
+                  <option value="3:00 PM">3:00 PM</option>
+                  <option value="4:00 PM">4:00 PM</option>
+                  <option value="5:00 PM">5:00 PM</option>
+                  <option value="6:00 PM">6:00 PM</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bookingGuests">Number of People</label>
+                <select id="bookingGuests" name="guests">
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4+">4 or more</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="bookingMessage">Special Requests</label>
+              <textarea id="bookingMessage" name="message" rows="4" placeholder="Tell us about your occasion, skin type, or any special requirements..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">
+              Confirm Booking via WhatsApp
+            </button>
+          </form>
+
+          <aside class="booking__info">
+            <div class="booking__info-card">
+              <h3 class="booking__info-title">Why Book With Us?</h3>
+              <ul class="booking__info-list">
+                <li>Expert bridal & beauty services</li>
+                <li>3 convenient locations in Karnataka</li>
+                <li>Premium products & techniques</li>
+                <li>Flexible appointment slots</li>
+                <li>Quick WhatsApp confirmation</li>
+              </ul>
+            </div>
+            <div class="booking__info-card booking__info-card--highlight">
+              <h3 class="booking__info-title">Need Help?</h3>
+              <p>Call us directly or chat on WhatsApp for instant support.</p>
+              <a href="tel:+919665677066" class="booking__info-link">+91 96656 77066</a>
+              <a href="https://wa.me/919665677066" class="btn btn--outline btn--small" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Instagram -->
     <section class="instagram section">
       <div class="container">
@@ -497,9 +669,9 @@
           <p><strong>Bhadravati:</strong> Main Road, Bhadravati, Karnataka</p>
           <p><strong>Ballari:</strong> Cantonment Area, Ballari, Karnataka</p>
           <p><strong>Hubli:</strong> Gokul Road, Hubli, Karnataka</p>
-          <p><strong>WhatsApp:</strong> <a href="https://wa.me/919876543210">+91 98765 43210</a></p>
-          <p><strong>Academy:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
-          <p><strong>Email:</strong> <a href="mailto:info@snehalbeauty.com">info@snehalbeauty.com</a></p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/919665677066">+91 96656 77066</a></p>
+          <p><strong>Academy:</strong> <a href="tel:+919665677066">+91 96656 77066</a></p>
+          <p><strong>Email:</strong> <a href="mailto:snehalnarvadkar@gmail.com">snehalnarvadkar@gmail.com</a></p>
           <p><strong>Instagram:</strong> <a href="https://instagram.com/snehal_makeupartist" target="_blank" rel="noopener noreferrer">@snehal_makeupartist</a></p>
         </address>
       </div>
@@ -507,12 +679,72 @@
   </footer>
 
   <!-- WhatsApp Float -->
-  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/919665677066" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
   </a>
 
   <script src="js/main.js"></script>
+
+  <script>
+    // ===== Hero background slideshow =====
+    (function () {
+      var slides = document.querySelectorAll('#heroBg .hero__bg-slide');
+      if (!slides.length) return;
+      var current = 0;
+      setInterval(function () {
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+      }, 4500);
+    })();
+
+    // ===== Send booking details to WhatsApp (+91 96656 77066) on submit =====
+    (function () {
+      var WHATSAPP_NUMBER = '919665677066'; // country code 91 + 9665677066
+      var form = document.getElementById('bookingForm');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
+          return; // stop if required fields are missing
+        }
+
+        var name    = form.name && form.name.value ? form.name.value.trim() : '';
+        var phone   = form.phone && form.phone.value ? form.phone.value.trim() : '';
+        var email   = form.email && form.email.value ? form.email.value.trim() : '';
+        var centre  = form.centre && form.centre.value ? form.centre.value.trim() : '';
+        var service = form.service && form.service.value ? form.service.value.trim() : '';
+        var date    = form.date && form.date.value ? form.date.value.trim() : '';
+        var time    = form.time && form.time.value ? form.time.value.trim() : '';
+        var guests  = form.guests && form.guests.value ? form.guests.value.trim() : '';
+        var message = form.message && form.message.value ? form.message.value.trim() : '';
+
+        var lines = [
+          'New Booking Request - Snehal Beauty Parlour',
+          '',
+          'Name: ' + name,
+          'Phone: ' + phone
+        ];
+        if (email)   lines.push('Email: ' + email);
+        if (centre)  lines.push('Centre: ' + centre);
+        if (service) lines.push('Service: ' + service);
+        if (date)    lines.push('Date: ' + date);
+        if (time)    lines.push('Time: ' + time);
+        if (guests)  lines.push('Guests: ' + guests);
+        if (message) lines.push('Special Requests: ' + message);
+
+        var text = encodeURIComponent(lines.join('\n'));
+        var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + text;
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        form.reset();
+      });
+    })();
+  </script>
 </body>
 </html>
+
